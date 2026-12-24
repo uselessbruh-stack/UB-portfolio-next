@@ -1,4 +1,8 @@
-// Shared between the streaming fallback and the page entrance, before WebGL is ready.
 export default function Horizon() {
-  return <div className="horizon" aria-hidden="true"><span /></div>;
+  return (
+    <div className="horizon" aria-hidden="true">
+      <img src="/assets/horizon.webp" alt="" width="768" height="432" fetchPriority="high" />
+      <span />
+    </div>
+  );
 }

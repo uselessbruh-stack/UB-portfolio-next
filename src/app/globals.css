@@ -200,13 +200,8 @@ input[type="color"] {
   letter-spacing: -3px;
   line-height: 1;
 }
-.monogram > span:first-child {
-  color: var(--accent);
-}
-.monogram-dot {
-  font-size: 37px;
-  color: var(--accent);
-  margin-left: 3px;
+.monogram > span {
+  color: var(--secondary);
 }
 .masthead-note {
   font-size: 9px;
@@ -1221,7 +1216,6 @@ input[type="color"] {
 .loading-screen p {
   font-size: 12px;
 }
-
 
 .admin-root {
   min-height: 100vh;
@@ -2910,8 +2904,10 @@ input[type="color"] {
 .event-horizon .cosmos-fallback {
   background: #000 url("/assets/sky-wide.webp") center / cover no-repeat;
 }
-@media (orientation:portrait) {
-  .event-horizon .cosmos-fallback { background-image:url("/assets/sky-tall.webp"); }
+@media (orientation: portrait) {
+  .event-horizon .cosmos-fallback {
+    background-image: url("/assets/sky-tall.webp");
+  }
 }
 .event-horizon .cosmos-shade {
   background:
@@ -3035,10 +3031,6 @@ input[type="color"] {
 .status-label > span {
   background: var(--secondary);
   box-shadow: 0 0 7px #67e6cf66;
-}
-.monogram > span:first-child,
-.monogram-dot {
-  color: var(--secondary);
 }
 .motion-toggle {
   background: #0a0e0c70;

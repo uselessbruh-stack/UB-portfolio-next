@@ -35,6 +35,7 @@ import {
   X,
 } from "lucide-react";
 import type { Content, Entry, Project, SectionId } from "@/lib/schema";
+import Krish from "./Krish";
 import Horizon from "./Horizon";
 import CosmicBackground from "./CosmicBackground";
 import CosmicCursor from "./CosmicCursor";
@@ -43,12 +44,14 @@ import LanguageExplorer from "./LanguageExplorer";
 import TechIcon from "./TechIcon";
 
 const serviceIcons = [Code2, BrainCircuit, Monitor, FlaskConical];
-const serviceGroups = new Map(Object.entries({
-  "full-stack": ["Frontend development", "Backend development", "Databases & Firebase"],
-  "ai-nlp": ["AI, ML & NLP tools", "Machine learning & language pipelines"],
-  "desktop-apps": ["Desktop application development"],
-  "scientific-computing": ["Bioinformatics & scientific computing"],
-}));
+const serviceGroups = new Map(
+  Object.entries({
+    "full-stack": ["Frontend development", "Backend development", "Databases & Firebase"],
+    "ai-nlp": ["AI, ML & NLP tools", "Machine learning & language pipelines"],
+    "desktop-apps": ["Desktop application development"],
+    "scientific-computing": ["Bioinformatics & scientific computing"],
+  }),
+);
 const factIcons = [Layers3, Cpu, FlaskConical, Coffee];
 export default function Portfolio({
   content,
@@ -62,30 +65,56 @@ export default function Portfolio({
   const [active, setActive] = useState<SectionId>(sections[0].id);
   const [contacts, setContacts] = useState(false);
   const [motion, setMotion] = useState(theme.motion);
-  const [arriving, setArriving] = useState(theme.motion);
+  const [intro, setIntro] = useState<"waiting" | "playing" | "done">(
+    theme.motion ? "waiting" : "done",
+  );
+  const arriving = intro !== "done";
+  const arrival = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (!arriving) return;
-    const finish = () => setArriving(false);
-    const timer = window.setTimeout(finish, 2400);
+    if (intro === "done") return;
+    const finish = () => setIntro("done");
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    if (reduced.matches || window.scrollY > 0) finish();
-    window.addEventListener("keydown", finish);
-    window.addEventListener("wheel", finish, {passive:true});
-    window.addEventListener("touchmove", finish, {passive:true});
+    if (reduced.matches) {
+      finish();
+      return;
+    }
+    const skip = (event: KeyboardEvent) => {
+      if (event.key === "Escape") finish();
+    };
+    window.addEventListener("keydown", skip);
     reduced.addEventListener("change", finish);
+    let cancelled = false;
+    let frame = 0;
+    let timer: number;
+    if (intro === "waiting") {
+      // Reload may restore a previous scroll offset. Always reveal from the viewport center.
+      const start = () => {
+        if (cancelled || frame) return;
+        frame = requestAnimationFrame(() => {
+          window.scrollTo({ top: 0, behavior: "instant" });
+          setIntro("playing");
+        });
+      };
+      const images = arrival.current?.querySelectorAll("img") ?? [];
+      void Promise.allSettled(Array.from(images, (image) => image.decode())).then(start);
+      timer = window.setTimeout(start, 3000);
+    } else {
+      // Only count playback time. Hydration and image decoding can take several seconds.
+      timer = window.setTimeout(finish, 6500);
+    }
     return () => {
+      cancelled = true;
+      cancelAnimationFrame(frame);
       clearTimeout(timer);
-      window.removeEventListener("keydown", finish);
-      window.removeEventListener("wheel", finish);
-      window.removeEventListener("touchmove", finish);
+      window.removeEventListener("keydown", skip);
       reduced.removeEventListener("change", finish);
     };
-  }, [arriving]);
+  }, [intro]);
   const sectionCopy = sections.find((section) => section.id === active)!;
   const style = { "--accent": theme.accent, "--secondary": theme.secondary } as CSSProperties;
   const [skillGroup, setSkillGroup] = useState("all");
   function navigate(id: SectionId, group = "all") {
-    setArriving(false);
+    setIntro("done");
     setSkillGroup(group);
     setActive(id);
     document.getElementById("main-panel")?.scrollIntoView({
@@ -99,6 +128,7 @@ export default function Portfolio({
       style={style}
       data-motion={motion}
       data-arriving={arriving}
+      data-intro={intro}
       onClickCapture={(event) => {
         if (
           !(event.target instanceof Element) ||
@@ -120,25 +150,45 @@ export default function Portfolio({
         );
       }}
     >
-      <CosmicBackground {...theme} motion={motion} />
+      <CosmicBackground {...theme} motion={motion && !arriving} />
       <CosmicCursor accent={theme.accent} secondary={theme.secondary} />
-      {arriving && <>
-        <div className="arrival" aria-hidden="true" onAnimationEnd={event=>{
-          if(event.animationName==="arrival-end") setArriving(false);
-        }}>
-          <Horizon/>
-          <div className="star-burst">
-            {Array.from({length:42},(_,i)=><i key={i} style={{"--angle":(i*137.508)+"deg","--delay":(720+(i%7)*43)+"ms"} as CSSProperties}/>)}
+      {arriving && (
+        <>
+          <div
+            ref={arrival}
+            className="arrival"
+            onAnimationEnd={(event) => {
+              if (event.target === event.currentTarget && event.animationName === "arrival-end")
+                setIntro("done");
+            }}
+          >
+            <Krish />
+            <Horizon />
+            <div className="star-burst" aria-hidden="true">
+              {Array.from({ length: 42 }, (_, i) => (
+                <i
+                  key={i}
+                  style={
+                    {
+                      "--angle": i * 137.508 + "deg",
+                      "--delay": 4160 + (i % 7) * 43 + "ms",
+                    } as CSSProperties
+                  }
+                />
+              ))}
+            </div>
           </div>
-        </div>
-        <button className="skip-arrival" onClick={()=>setArriving(false)}>Skip intro <ArrowRight size={14}/></button>
-      </>}
+          <button className="skip-arrival" onClick={() => setIntro("done")}>
+            Skip intro <ArrowRight size={14} />
+          </button>
+        </>
+      )}
       <a href="#main-panel" className="skip-link">
         Skip to content
       </a>
       <header className="masthead">
-        <Link className="monogram" href="/" aria-label="Portfolio home">
-          a<span>k</span>g<span className="monogram-dot">.</span>
+        <Link className="monogram" href="/" aria-label="UB portfolio home">
+          U<span>B</span>
         </Link>
         <span className="masthead-note">INDEPENDENT MIND. ENDLESS CURIOSITY.</span>
         <SkyViewer motion={motion} />
@@ -281,10 +331,11 @@ export default function Portfolio({
         <span>
           © {new Date().getFullYear()} {profile.name}
         </span>
-        <span>
-          Keep making things.
-          <ArrowUpRight size={13} />
-        </span>
+        {motion && (
+          <button className="replay-intro" type="button" onClick={() => setIntro("waiting")}>
+            Replay Krish’s greeting <Play size={13} />
+          </button>
+        )}
       </footer>
     </div>
   );

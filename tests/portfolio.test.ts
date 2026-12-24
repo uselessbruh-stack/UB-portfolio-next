@@ -6,8 +6,9 @@ import Portfolio from "../src/components/Portfolio.tsx";
 import { defaults } from "../src/data/defaults.ts";
 import type { SectionId } from "../src/lib/schema.ts";
 
-function render(first: SectionId) {
+function render(first: SectionId, motion = true) {
   const content = structuredClone(defaults);
+  content.theme.motion = motion;
   content.sections.sort((a, b) => Number(b.id === first) - Number(a.id === first));
   content.projects = [
     {
@@ -54,4 +55,16 @@ test("projects, academics and skills can render independently", () => {
   assert.match(render("academics"), /Education/);
   assert.match(render("projects"), /Search projects/);
   assert.match(render("skills"), /Search skills and tools/);
+});
+
+test("the introduction greets visitors before the portal and respects motion settings", () => {
+  const html = render("about");
+  assert.match(html, /krish.svg/);
+  assert.match(html, /data-intro="waiting"/);
+  assert.match(html, /<img[^>]+src="\/assets\/horizon\.webp"/);
+  assert.match(html, /Replay Krish/);
+  assert.match(html, /Welcome to my world!/);
+  assert.match(html, /Skip intro/);
+  assert.ok(html.indexOf("krish.svg") < html.indexOf('class="horizon"'));
+  assert.doesNotMatch(render("about", false), /krish.svg|Skip intro/);
 });

@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
+import Fleet from "./Fleet";
 import { spaceFragment, spaceVertex } from "./space-shaders";
 
 type Props = { motion: boolean; accent: string; secondary: string; intensity: number };
@@ -183,6 +184,7 @@ export default function CosmicBackground({ motion, accent, secondary, intensity 
     <div className="cosmos event-horizon" aria-hidden="true">
       <div className="cosmos-fallback" />
       <canvas ref={ref} className="cosmos-canvas" />
+      <Fleet motion={motion} />
       <div className="cosmos-shade" />
     </div>
   );

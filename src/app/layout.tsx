@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import "./orbit.css";
+import "./arrival.css";
 export const metadata: Metadata = {
   title: "Abhijith Krishna G · Developer",
   description:

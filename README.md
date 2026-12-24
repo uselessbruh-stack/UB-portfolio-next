@@ -53,10 +53,10 @@ Set a read-only `GITHUB_TOKEN` for reliable synchronization: language and tree d
 
 ## Firebase persistence
 
-Create a Firebase project, enable **Cloud Firestore**, and create a service account in Project Settings → Service accounts. Add these **server-only** values to `.env.local` and to Vercel's Environment Variables:
+The Admin SDK targets `ub-portfolio-next` by default. Enable Cloud Firestore in that project. The web app configuration provides the project ID, but the server needs credentials for the Admin SDK. Locally, set `GOOGLE_APPLICATION_CREDENTIALS` to the absolute path to your service account JSON outside the repository. Alternatively, supply the following server-only environment variables locally or on Vercel. The explicit service account email and private key take precedence over file credentials.
 
 ```dotenv
-FIREBASE_PROJECT_ID=your-project-id
+FIREBASE_PROJECT_ID=ub-portfolio-next
 FIREBASE_CLIENT_EMAIL=your-service-account-email
 FIREBASE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----\n"
 ```
@@ -120,9 +120,11 @@ For an already running server on another port, set `PLAYWRIGHT_BASE_URL` to its 
 
 ## Background
 
+Krish greets visitors on each full reload, even if the browser restores an earlier scroll position. A spinning black hole opens and the panels emerge from its center. Use **Skip intro** or Escape to leave early. The footer replays the entrance. Reduced motion and disabled background animation skip it automatically. A canvas layer animates two cruisers exchanging fire and a passing UFO. Explore sky reveals the entire scene. Pause sky stops both the fleet and the WebGL background.
+
 Event Horizon is a full-screen GPU scene with a black hole, curved light paths, a volumetric rotating accretion disk, a photon ring, layered twinkling stars, dust clouds, intermittent shooting stars, and original procedurally shaded alien planets. No Solar System planet maps or imagery are used. Mouse movement and page scrolling create depth and parallax. Translucent panel backgrounds and lighter blur keep the scene visible while text remains fully opaque.
 
-The renderer caps pixel density and animation rate, pauses in hidden tabs, respects reduced motion, recovers after WebGL context loss, and has an illustrated CSS fallback. Pausing preserves the animation's position. Fine-pointer devices get themed native cursors, an orbit reticle, hover feedback, and a small particle trail. Touch devices keep their normal interaction, and reduced motion removes trails and orbit animation.
+The renderer caps pixel density and animation rate, pauses in hidden tabs, respects reduced motion, recovers after WebGL context loss, and has rendered desktop and portrait fallbacks. Pausing preserves the animation's position. Fine-pointer devices get themed native cursors, an orbit reticle, hover feedback, and a small particle trail. Touch devices keep their normal interaction, and reduced motion removes trails and orbit animation.
 
 Both previous default palettes upgrade to amber and mint on read. The Explore sky button reveals six fictional worlds and a moon. Click or tap to launch meteors and press Escape or Return to portfolio to leave. Select the illustrated planet in each section to cycle worlds. Custom palette choices remain editable in the dashboard. This migration does not rewrite your stored file or database until you save.
 

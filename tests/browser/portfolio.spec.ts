@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+test.use({ reducedMotion: "reduce" });
 test("portfolio navigation, project search, and modal keyboard behavior", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Abhijith Krishna G");
@@ -76,4 +77,43 @@ test("failed contact preserves the draft and successful delivery clears it", asy
   await page.getByRole("button", { name: "Send message" }).click();
   await expect(page.getByRole("status")).toContainText("Message sent");
   await expect(draft).toHaveValue("");
+});
+
+test("refresh after scrolling plays Krish, the black hole, and the reveal", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  const root = page.locator(".portfolio-root");
+  await expect(root).toHaveAttribute("data-intro", "playing");
+  await page.getByRole("button", { name: "Skip intro" }).click();
+  await page.evaluate(() => window.scrollTo({ top: 500, behavior: "instant" }));
+  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(root).toHaveAttribute("data-intro", "playing");
+  await expect(page.locator(".krish-greeting")).toHaveCSS("opacity", "1");
+  await page.keyboard.press("Shift");
+  await page.mouse.wheel(0, 100);
+  await expect(page.locator(".horizon")).toHaveCSS("opacity", "1", { timeout: 6000 });
+  expect(await page.locator(".horizon img").evaluate((img: HTMLImageElement) => img.naturalWidth))
+    .toBeGreaterThan(0);
+  await expect(root).toHaveAttribute("data-intro", "done");
+  await expect(page.locator(".portfolio-layout")).toHaveCSS("opacity", "1");
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+});
+
+test("Krish greets once, skips cleanly, and the footer can replay the introduction", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  const skip = page.getByRole("button", { name: "Skip intro" });
+  await expect(page.locator(".krish")).toBeVisible();
+  await skip.click();
+  await expect(page.locator(".arrival")).toHaveCount(0);
+  await page.getByRole("button", { name: "Projects", exact: true }).click();
+  await expect(page.locator(".arrival")).toHaveCount(0);
+  await page.getByRole("button", { name: /Replay Krish/ }).click();
+  await expect(skip).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(skip).toHaveCount(0);
 });
