@@ -1,0 +1,1192 @@
+[
+  {
+    "id": "skill-python",
+    "name": "Python",
+    "group": "Programming languages",
+    "icon": "python",
+    "logo": "",
+    "color": "#ffcf57",
+    "experience": "hands-on",
+    "description": "Backend, AI/ML, automation, scripting and scientific computing."
+  },
+  {
+    "id": "skill-javascript",
+    "name": "JavaScript",
+    "group": "Programming languages",
+    "icon": "javascript",
+    "logo": "",
+    "color": "#f6da45",
+    "experience": "hands-on",
+    "description": "ES6+, frontend and backend application development."
+  },
+  {
+    "id": "skill-typescript",
+    "name": "TypeScript",
+    "group": "Programming languages",
+    "icon": "typescript",
+    "logo": "",
+    "color": "#55adff",
+    "experience": "hands-on",
+    "description": "Typed web and desktop application development."
+  },
+  {
+    "id": "skill-cpp",
+    "name": "C++",
+    "group": "Programming languages",
+    "icon": "cplusplus",
+    "logo": "",
+    "color": "#6fbcff",
+    "experience": "hands-on",
+    "description": "Programming fundamentals, algorithms and native development."
+  },
+  {
+    "id": "skill-csharp",
+    "name": "C#",
+    "group": "Programming languages",
+    "icon": "csharp",
+    "logo": "",
+    "color": "#70ebac",
+    "experience": "hands-on",
+    "description": "Object-oriented programming."
+  },
+  {
+    "id": "skill-java",
+    "name": "Java",
+    "group": "Programming languages",
+    "icon": "java",
+    "logo": "",
+    "color": "#ff8751",
+    "experience": "hands-on",
+    "description": "Object-oriented programming and coursework."
+  },
+  {
+    "id": "skill-r",
+    "name": "R",
+    "group": "Programming languages",
+    "icon": "r",
+    "logo": "",
+    "color": "#76b9ff",
+    "experience": "hands-on",
+    "description": "Statistical analysis and scientific computing."
+  },
+  {
+    "id": "skill-perl",
+    "name": "Perl",
+    "group": "Programming languages",
+    "icon": "perl",
+    "logo": "",
+    "color": "#5ad9e4",
+    "experience": "hands-on",
+    "description": "Bioinformatics and BioPerl workflows."
+  },
+  {
+    "id": "skill-html5",
+    "name": "HTML5",
+    "group": "Programming languages",
+    "icon": "html5",
+    "logo": "",
+    "color": "#ff754d",
+    "experience": "hands-on",
+    "description": "Semantic web structure."
+  },
+  {
+    "id": "skill-css3",
+    "name": "CSS3",
+    "group": "Programming languages",
+    "icon": "css",
+    "logo": "",
+    "color": "#45bfff",
+    "experience": "hands-on",
+    "description": "Responsive web styling."
+  },
+  {
+    "id": "skill-sql",
+    "name": "SQL",
+    "group": "Programming languages",
+    "icon": "database",
+    "logo": "",
+    "color": "#ffc080",
+    "experience": "hands-on",
+    "description": "Relational queries and database operations."
+  },
+  {
+    "id": "skill-rust",
+    "name": "Rust",
+    "group": "Programming languages",
+    "icon": "rust",
+    "logo": "",
+    "color": "#ee9263",
+    "experience": "exploring",
+    "description": "Explored with the Tauri desktop stack."
+  },
+  {
+    "id": "skill-react-js",
+    "name": "React.js",
+    "group": "Frontend development",
+    "icon": "react",
+    "logo": "",
+    "color": "#56d9fe",
+    "experience": "hands-on",
+    "description": "Components, state management and interfaces."
+  },
+  {
+    "id": "skill-next-js",
+    "name": "Next.js",
+    "group": "Frontend development",
+    "icon": "nextdotjs",
+    "logo": "",
+    "color": "#56d9fe",
+    "experience": "hands-on",
+    "description": "React applications, routing and full-stack development."
+  },
+  {
+    "id": "skill-tailwind-css",
+    "name": "Tailwind CSS",
+    "group": "Frontend development",
+    "icon": "tailwindcss",
+    "logo": "",
+    "color": "#56d9fe",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-material-ui",
+    "name": "Material UI",
+    "group": "Frontend development",
+    "icon": "mui",
+    "logo": "",
+    "color": "#56d9fe",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-vite",
+    "name": "Vite",
+    "group": "Frontend development",
+    "icon": "vite",
+    "logo": "",
+    "color": "#56d9fe",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-create-react-app",
+    "name": "Create React App",
+    "group": "Frontend development",
+    "icon": "createreactapp",
+    "logo": "",
+    "color": "#56d9fe",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-dom-manipulation",
+    "name": "DOM manipulation",
+    "group": "Frontend development",
+    "icon": "code",
+    "logo": "",
+    "color": "#56d9fe",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-responsive-web-design",
+    "name": "Responsive web design",
+    "group": "Frontend development",
+    "icon": "layout",
+    "logo": "",
+    "color": "#56d9fe",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-flask",
+    "name": "Flask",
+    "group": "Backend development",
+    "icon": "flask",
+    "logo": "",
+    "color": "#75e9bc",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-fastapi",
+    "name": "FastAPI",
+    "group": "Backend development",
+    "icon": "fastapi",
+    "logo": "",
+    "color": "#75e9bc",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-node-js",
+    "name": "Node.js",
+    "group": "Backend development",
+    "icon": "nodedotjs",
+    "logo": "",
+    "color": "#75e9bc",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-express-js",
+    "name": "Express.js",
+    "group": "Backend development",
+    "icon": "express",
+    "logo": "",
+    "color": "#75e9bc",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-rest-api-development",
+    "name": "REST API development",
+    "group": "Backend development",
+    "icon": "network",
+    "logo": "",
+    "color": "#75e9bc",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-api-integration",
+    "name": "API integration",
+    "group": "Backend development",
+    "icon": "network",
+    "logo": "",
+    "color": "#75e9bc",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-authentication",
+    "name": "Authentication",
+    "group": "Backend development",
+    "icon": "shield",
+    "logo": "",
+    "color": "#75e9bc",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-authorization",
+    "name": "Authorization",
+    "group": "Backend development",
+    "icon": "shield",
+    "logo": "",
+    "color": "#75e9bc",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-file-handling-processing",
+    "name": "File handling & processing",
+    "group": "Backend development",
+    "icon": "files",
+    "logo": "",
+    "color": "#75e9bc",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-mongodb",
+    "name": "MongoDB",
+    "group": "Databases & Firebase",
+    "icon": "mongodb",
+    "logo": "",
+    "color": "#ffcd66",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-cloud-firestore",
+    "name": "Cloud Firestore",
+    "group": "Databases & Firebase",
+    "icon": "firebase",
+    "logo": "",
+    "color": "#ffcd66",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-firebase",
+    "name": "Firebase",
+    "group": "Databases & Firebase",
+    "icon": "firebase",
+    "logo": "",
+    "color": "#ffcd66",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-firebase-authentication",
+    "name": "Firebase Authentication",
+    "group": "Databases & Firebase",
+    "icon": "firebase",
+    "logo": "",
+    "color": "#ffcd66",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-firebase-storage",
+    "name": "Firebase Storage",
+    "group": "Databases & Firebase",
+    "icon": "firebase",
+    "logo": "",
+    "color": "#ffcd66",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-postgresql",
+    "name": "PostgreSQL",
+    "group": "Databases & Firebase",
+    "icon": "postgresql",
+    "logo": "",
+    "color": "#ffcd66",
+    "experience": "exploring",
+    "description": "Explored during backend stack preparation."
+  },
+  {
+    "id": "skill-pytorch",
+    "name": "PyTorch",
+    "group": "AI, ML & NLP tools",
+    "icon": "pytorch",
+    "logo": "",
+    "color": "#ff8262",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-hugging-face-transformers",
+    "name": "Hugging Face Transformers",
+    "group": "AI, ML & NLP tools",
+    "icon": "huggingface",
+    "logo": "",
+    "color": "#ff8262",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-hugging-face-datasets",
+    "name": "Hugging Face Datasets",
+    "group": "AI, ML & NLP tools",
+    "icon": "huggingface",
+    "logo": "",
+    "color": "#ff8262",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-sentence-bert",
+    "name": "Sentence-BERT",
+    "group": "AI, ML & NLP tools",
+    "icon": "huggingface",
+    "logo": "",
+    "color": "#ff8262",
+    "experience": "hands-on",
+    "description": "all-MiniLM-L6-v2: embeddings and semantic similarity."
+  },
+  {
+    "id": "skill-trocr",
+    "name": "TrOCR",
+    "group": "AI, ML & NLP tools",
+    "icon": "huggingface",
+    "logo": "",
+    "color": "#ff8262",
+    "experience": "hands-on",
+    "description": "microsoft/trocr-base-handwritten: handwritten text recognition."
+  },
+  {
+    "id": "skill-numpy",
+    "name": "NumPy",
+    "group": "AI, ML & NLP tools",
+    "icon": "numpy",
+    "logo": "",
+    "color": "#ff8262",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-opencv",
+    "name": "OpenCV",
+    "group": "AI, ML & NLP tools",
+    "icon": "opencv",
+    "logo": "",
+    "color": "#ff8262",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-matplotlib",
+    "name": "Matplotlib",
+    "group": "AI, ML & NLP tools",
+    "icon": "matplotlib",
+    "logo": "",
+    "color": "#ff8262",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-pillow",
+    "name": "Pillow",
+    "group": "AI, ML & NLP tools",
+    "icon": "python",
+    "logo": "",
+    "color": "#ff8262",
+    "experience": "hands-on",
+    "description": "Python imaging and image processing."
+  },
+  {
+    "id": "skill-scikit-learn",
+    "name": "scikit-learn",
+    "group": "AI, ML & NLP tools",
+    "icon": "scikitlearn",
+    "logo": "",
+    "color": "#ff8262",
+    "experience": "familiar",
+    "description": "ML knowledge and interview preparation."
+  },
+  {
+    "id": "skill-supervised-learning",
+    "name": "Supervised learning",
+    "group": "Machine learning & language pipelines",
+    "icon": "brain",
+    "logo": "",
+    "color": "#65c8f7",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-classification",
+    "name": "Classification",
+    "group": "Machine learning & language pipelines",
+    "icon": "brain",
+    "logo": "",
+    "color": "#65c8f7",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-feature-extraction",
+    "name": "Feature extraction",
+    "group": "Machine learning & language pipelines",
+    "icon": "brain",
+    "logo": "",
+    "color": "#65c8f7",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-model-evaluation",
+    "name": "Model evaluation",
+    "group": "Machine learning & language pipelines",
+    "icon": "brain",
+    "logo": "",
+    "color": "#65c8f7",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-prediction-systems",
+    "name": "Prediction systems",
+    "group": "Machine learning & language pipelines",
+    "icon": "brain",
+    "logo": "",
+    "color": "#65c8f7",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-grading-error-risk-prediction",
+    "name": "Grading error-risk prediction",
+    "group": "Machine learning & language pipelines",
+    "icon": "brain",
+    "logo": "",
+    "color": "#65c8f7",
+    "experience": "hands-on",
+    "description": "Risk prediction in assessment workflows."
+  },
+  {
+    "id": "skill-natural-language-processing",
+    "name": "Natural language processing",
+    "group": "Machine learning & language pipelines",
+    "icon": "brain",
+    "logo": "",
+    "color": "#65c8f7",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-text-similarity",
+    "name": "Text similarity",
+    "group": "Machine learning & language pipelines",
+    "icon": "brain",
+    "logo": "",
+    "color": "#65c8f7",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-semantic-similarity",
+    "name": "Semantic similarity",
+    "group": "Machine learning & language pipelines",
+    "icon": "brain",
+    "logo": "",
+    "color": "#65c8f7",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-transformer-models",
+    "name": "Transformer models",
+    "group": "Machine learning & language pipelines",
+    "icon": "brain",
+    "logo": "",
+    "color": "#65c8f7",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-text-embeddings",
+    "name": "Text embeddings",
+    "group": "Machine learning & language pipelines",
+    "icon": "brain",
+    "logo": "",
+    "color": "#65c8f7",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-handwriting-recognition",
+    "name": "Handwriting recognition",
+    "group": "Machine learning & language pipelines",
+    "icon": "scan",
+    "logo": "",
+    "color": "#65c8f7",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-ocr-pipelines",
+    "name": "OCR pipelines",
+    "group": "Machine learning & language pipelines",
+    "icon": "scan",
+    "logo": "",
+    "color": "#65c8f7",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-htr-pipelines",
+    "name": "HTR pipelines",
+    "group": "Machine learning & language pipelines",
+    "icon": "scan",
+    "logo": "",
+    "color": "#65c8f7",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-bioinformatics",
+    "name": "Bioinformatics",
+    "group": "Bioinformatics & scientific computing",
+    "icon": "dna",
+    "logo": "",
+    "color": "#76e19e",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-computational-biology",
+    "name": "Computational biology",
+    "group": "Bioinformatics & scientific computing",
+    "icon": "dna",
+    "logo": "",
+    "color": "#76e19e",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-sequence-analysis",
+    "name": "Sequence analysis",
+    "group": "Bioinformatics & scientific computing",
+    "icon": "dna",
+    "logo": "",
+    "color": "#76e19e",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-biological-data-processing",
+    "name": "Biological data processing",
+    "group": "Bioinformatics & scientific computing",
+    "icon": "dna",
+    "logo": "",
+    "color": "#76e19e",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-statistical-analysis",
+    "name": "Statistical analysis",
+    "group": "Bioinformatics & scientific computing",
+    "icon": "chart",
+    "logo": "",
+    "color": "#76e19e",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-genomics-workflows",
+    "name": "Genomics workflows",
+    "group": "Bioinformatics & scientific computing",
+    "icon": "dna",
+    "logo": "",
+    "color": "#76e19e",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-biopython",
+    "name": "Biopython",
+    "group": "Bioinformatics & scientific computing",
+    "icon": "python",
+    "logo": "",
+    "color": "#76e19e",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-bioperl",
+    "name": "BioPerl",
+    "group": "Bioinformatics & scientific computing",
+    "icon": "perl",
+    "logo": "",
+    "color": "#76e19e",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-deseq2",
+    "name": "DESeq2",
+    "group": "Bioinformatics & scientific computing",
+    "icon": "r",
+    "logo": "",
+    "color": "#76e19e",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-dplyr",
+    "name": "dplyr",
+    "group": "Bioinformatics & scientific computing",
+    "icon": "r",
+    "logo": "",
+    "color": "#76e19e",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-ggplot2",
+    "name": "ggplot2",
+    "group": "Bioinformatics & scientific computing",
+    "icon": "r",
+    "logo": "",
+    "color": "#76e19e",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-bsda",
+    "name": "BSDA",
+    "group": "Bioinformatics & scientific computing",
+    "icon": "r",
+    "logo": "",
+    "color": "#76e19e",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-pyqt5",
+    "name": "PyQt5",
+    "group": "Desktop application development",
+    "icon": "qt",
+    "logo": "",
+    "color": "#f1b365",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-pyqt6",
+    "name": "PyQt6",
+    "group": "Desktop application development",
+    "icon": "qt",
+    "logo": "",
+    "color": "#f1b365",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-qscintilla",
+    "name": "QScintilla",
+    "group": "Desktop application development",
+    "icon": "code",
+    "logo": "",
+    "color": "#f1b365",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-electron",
+    "name": "Electron",
+    "group": "Desktop application development",
+    "icon": "electron",
+    "logo": "",
+    "color": "#f1b365",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-codemirror",
+    "name": "CodeMirror",
+    "group": "Desktop application development",
+    "icon": "codemirror",
+    "logo": "",
+    "color": "#f1b365",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-xterm-js",
+    "name": "xterm.js",
+    "group": "Desktop application development",
+    "icon": "terminal",
+    "logo": "",
+    "color": "#f1b365",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-node-pty",
+    "name": "node-pty",
+    "group": "Desktop application development",
+    "icon": "terminal",
+    "logo": "",
+    "color": "#f1b365",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-tkinter",
+    "name": "Tkinter",
+    "group": "Desktop application development",
+    "icon": "python",
+    "logo": "",
+    "color": "#f1b365",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-pyinstaller",
+    "name": "PyInstaller",
+    "group": "Desktop application development",
+    "icon": "python",
+    "logo": "",
+    "color": "#f1b365",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-tauri",
+    "name": "Tauri",
+    "group": "Desktop application development",
+    "icon": "tauri",
+    "logo": "",
+    "color": "#f1b365",
+    "experience": "exploring",
+    "description": "Explored for Rust, React and TypeScript desktop applications."
+  },
+  {
+    "id": "skill-git",
+    "name": "Git",
+    "group": "Developer tools & environments",
+    "icon": "git",
+    "logo": "",
+    "color": "#83d6f2",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-github",
+    "name": "GitHub",
+    "group": "Developer tools & environments",
+    "icon": "github",
+    "logo": "",
+    "color": "#83d6f2",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-vs-code",
+    "name": "VS Code",
+    "group": "Developer tools & environments",
+    "icon": "vscode",
+    "logo": "",
+    "color": "#83d6f2",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-linux-terminal",
+    "name": "Linux terminal",
+    "group": "Developer tools & environments",
+    "icon": "terminal",
+    "logo": "",
+    "color": "#83d6f2",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-python-virtual-environments",
+    "name": "Python virtual environments",
+    "group": "Developer tools & environments",
+    "icon": "python",
+    "logo": "",
+    "color": "#83d6f2",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-pyenv",
+    "name": "pyenv",
+    "group": "Developer tools & environments",
+    "icon": "python",
+    "logo": "",
+    "color": "#83d6f2",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-nvm",
+    "name": "NVM",
+    "group": "Developer tools & environments",
+    "icon": "nodedotjs",
+    "logo": "",
+    "color": "#83d6f2",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-npm",
+    "name": "npm",
+    "group": "Developer tools & environments",
+    "icon": "npm",
+    "logo": "",
+    "color": "#83d6f2",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-pip",
+    "name": "pip",
+    "group": "Developer tools & environments",
+    "icon": "pypi",
+    "logo": "",
+    "color": "#83d6f2",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-overleaf",
+    "name": "Overleaf",
+    "group": "Developer tools & environments",
+    "icon": "overleaf",
+    "logo": "",
+    "color": "#83d6f2",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-latex",
+    "name": "LaTeX",
+    "group": "Developer tools & environments",
+    "icon": "latex",
+    "logo": "",
+    "color": "#83d6f2",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-bash",
+    "name": "Bash",
+    "group": "Shell & command-line utilities",
+    "icon": "gnubash",
+    "logo": "",
+    "color": "#71debf",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-grep",
+    "name": "grep",
+    "group": "Shell & command-line utilities",
+    "icon": "terminal",
+    "logo": "",
+    "color": "#71debf",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-sed",
+    "name": "sed",
+    "group": "Shell & command-line utilities",
+    "icon": "terminal",
+    "logo": "",
+    "color": "#71debf",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-awk",
+    "name": "awk",
+    "group": "Shell & command-line utilities",
+    "icon": "terminal",
+    "logo": "",
+    "color": "#71debf",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-jq",
+    "name": "jq",
+    "group": "Shell & command-line utilities",
+    "icon": "jq",
+    "logo": "",
+    "color": "#71debf",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-curl",
+    "name": "curl",
+    "group": "Shell & command-line utilities",
+    "icon": "curl",
+    "logo": "",
+    "color": "#71debf",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-windows-11",
+    "name": "Windows 11",
+    "group": "Operating systems",
+    "icon": "windows",
+    "logo": "",
+    "color": "#f4be85",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-ubuntu-linux",
+    "name": "Ubuntu Linux",
+    "group": "Operating systems",
+    "icon": "ubuntu",
+    "logo": "",
+    "color": "#f4be85",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-kali-linux",
+    "name": "Kali Linux",
+    "group": "Operating systems",
+    "icon": "kalilinux",
+    "logo": "",
+    "color": "#f4be85",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-wsl",
+    "name": "WSL",
+    "group": "Operating systems",
+    "icon": "linux",
+    "logo": "",
+    "color": "#f4be85",
+    "experience": "hands-on",
+    "description": "Windows Subsystem for Linux."
+  },
+  {
+    "id": "skill-pop-os",
+    "name": "Pop!_OS",
+    "group": "Operating systems",
+    "icon": "popos",
+    "logo": "",
+    "color": "#f4be85",
+    "experience": "exploring",
+    "description": "Explored Linux development environment."
+  },
+  {
+    "id": "skill-openweathermap-api",
+    "name": "OpenWeatherMap API",
+    "group": "Cloud, distributed systems & APIs",
+    "icon": "cloud",
+    "logo": "",
+    "color": "#60d9ff",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-razorpay-api",
+    "name": "Razorpay API",
+    "group": "Cloud, distributed systems & APIs",
+    "icon": "razorpay",
+    "logo": "",
+    "color": "#60d9ff",
+    "experience": "hands-on"
+  },
+  {
+    "id": "skill-aws",
+    "name": "AWS",
+    "group": "Cloud, distributed systems & APIs",
+    "icon": "amazonwebservices",
+    "logo": "",
+    "color": "#60d9ff",
+    "experience": "exploring",
+    "description": "Explored during enterprise development and Meltwater preparation."
+  },
+  {
+    "id": "skill-kubernetes",
+    "name": "Kubernetes",
+    "group": "Cloud, distributed systems & APIs",
+    "icon": "kubernetes",
+    "logo": "",
+    "color": "#60d9ff",
+    "experience": "exploring",
+    "description": "Explored during enterprise development and Meltwater preparation."
+  },
+  {
+    "id": "skill-apache-kafka",
+    "name": "Apache Kafka",
+    "group": "Cloud, distributed systems & APIs",
+    "icon": "apachekafka",
+    "logo": "",
+    "color": "#60d9ff",
+    "experience": "exploring",
+    "description": "Explored during enterprise development and Meltwater preparation."
+  },
+  {
+    "id": "skill-elasticsearch",
+    "name": "Elasticsearch",
+    "group": "Cloud, distributed systems & APIs",
+    "icon": "elasticsearch",
+    "logo": "",
+    "color": "#60d9ff",
+    "experience": "exploring",
+    "description": "Explored during enterprise development and Meltwater preparation."
+  },
+  {
+    "id": "skill-yt-dlp",
+    "name": "yt-dlp",
+    "group": "Media & packaging tools",
+    "icon": "terminal",
+    "logo": "",
+    "color": "#ff8663",
+    "experience": "hands-on",
+    "description": "Media tooling and automation."
+  },
+  {
+    "id": "skill-ffmpeg",
+    "name": "FFmpeg",
+    "group": "Media & packaging tools",
+    "icon": "ffmpeg",
+    "logo": "",
+    "color": "#ff8663",
+    "experience": "hands-on",
+    "description": "Audio and video processing."
+  },
+  {
+    "id": "skill-object-oriented-programming",
+    "name": "Object-oriented programming",
+    "group": "Architecture & engineering concepts",
+    "icon": "code",
+    "logo": "",
+    "color": "#a7ddd0",
+    "experience": "familiar"
+  },
+  {
+    "id": "skill-data-structures-algorithms",
+    "name": "Data structures & algorithms",
+    "group": "Architecture & engineering concepts",
+    "icon": "code",
+    "logo": "",
+    "color": "#a7ddd0",
+    "experience": "familiar"
+  },
+  {
+    "id": "skill-restful-architecture",
+    "name": "RESTful architecture",
+    "group": "Architecture & engineering concepts",
+    "icon": "network",
+    "logo": "",
+    "color": "#a7ddd0",
+    "experience": "familiar"
+  },
+  {
+    "id": "skill-microservices-architecture",
+    "name": "Microservices architecture",
+    "group": "Architecture & engineering concepts",
+    "icon": "network",
+    "logo": "",
+    "color": "#a7ddd0",
+    "experience": "familiar"
+  },
+  {
+    "id": "skill-client-server-architecture",
+    "name": "Client-server architecture",
+    "group": "Architecture & engineering concepts",
+    "icon": "network",
+    "logo": "",
+    "color": "#a7ddd0",
+    "experience": "familiar"
+  },
+  {
+    "id": "skill-event-driven-architecture",
+    "name": "Event-driven architecture",
+    "group": "Architecture & engineering concepts",
+    "icon": "network",
+    "logo": "",
+    "color": "#a7ddd0",
+    "experience": "familiar"
+  },
+  {
+    "id": "skill-full-stack-development",
+    "name": "Full-stack development",
+    "group": "Architecture & engineering concepts",
+    "icon": "layers",
+    "logo": "",
+    "color": "#a7ddd0",
+    "experience": "familiar"
+  },
+  {
+    "id": "skill-component-based-architecture",
+    "name": "Component-based architecture",
+    "group": "Architecture & engineering concepts",
+    "icon": "layers",
+    "logo": "",
+    "color": "#a7ddd0",
+    "experience": "familiar"
+  },
+  {
+    "id": "skill-database-design",
+    "name": "Database design",
+    "group": "Architecture & engineering concepts",
+    "icon": "database",
+    "logo": "",
+    "color": "#a7ddd0",
+    "experience": "familiar"
+  },
+  {
+    "id": "skill-crud-operations",
+    "name": "CRUD operations",
+    "group": "Architecture & engineering concepts",
+    "icon": "database",
+    "logo": "",
+    "color": "#a7ddd0",
+    "experience": "familiar"
+  },
+  {
+    "id": "skill-database-integration",
+    "name": "Database integration",
+    "group": "Architecture & engineering concepts",
+    "icon": "database",
+    "logo": "",
+    "color": "#a7ddd0",
+    "experience": "familiar"
+  },
+  {
+    "id": "skill-software-testing",
+    "name": "Software testing",
+    "group": "Architecture & engineering concepts",
+    "icon": "check",
+    "logo": "",
+    "color": "#a7ddd0",
+    "experience": "familiar"
+  },
+  {
+    "id": "skill-debugging",
+    "name": "Debugging",
+    "group": "Architecture & engineering concepts",
+    "icon": "code",
+    "logo": "",
+    "color": "#a7ddd0",
+    "experience": "familiar"
+  },
+  {
+    "id": "skill-git-branching",
+    "name": "Git branching",
+    "group": "Architecture & engineering concepts",
+    "icon": "git",
+    "logo": "",
+    "color": "#a7ddd0",
+    "experience": "familiar"
+  },
+  {
+    "id": "skill-pull-requests",
+    "name": "Pull requests",
+    "group": "Architecture & engineering concepts",
+    "icon": "github",
+    "logo": "",
+    "color": "#a7ddd0",
+    "experience": "familiar"
+  },
+  {
+    "id": "skill-repository-management",
+    "name": "Repository management",
+    "group": "Architecture & engineering concepts",
+    "icon": "github",
+    "logo": "",
+    "color": "#a7ddd0",
+    "experience": "familiar"
+  },
+  {
+    "id": "skill-patch-files",
+    "name": "Patch files",
+    "group": "Architecture & engineering concepts",
+    "icon": "git",
+    "logo": "",
+    "color": "#a7ddd0",
+    "experience": "familiar"
+  },
+  {
+    "id": "skill-git-based-collaboration",
+    "name": "Git-based collaboration",
+    "group": "Architecture & engineering concepts",
+    "icon": "git",
+    "logo": "",
+    "color": "#a7ddd0",
+    "experience": "familiar"
+  }
+]
