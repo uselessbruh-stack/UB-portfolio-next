@@ -1,0 +1,4 @@
+.credentials/
+*firebase-adminsdk*.json
+.env*.local
+.data/

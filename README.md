@@ -16,9 +16,7 @@ npm run admin:setup
 npm run dev
 ```
 
-Open `http://localhost:3000` for the portfolio and `http://localhost:3000/admin` for Portfolio Studio. The setup command generates an admin username and password, saves only its randomly salted scrypt hash and a session secret to `.env.local`, and prints the password once in your terminal. Save it in your password manager. Run setup again interactively to rotate credentials and invalidate existing sessions.
-
-No Firebase or Cloudinary account is required to preview the site. In development, dashboard saves go to `.data/site.json`, which is ignored by Git. Projects require a verified GitHub inventory; an unavailable inventory shows an empty state instead of resurrecting old local cards. Saving other sections during an outage retains existing project display preferences.
+Open [the portfolio](http://localhost:3000) to preview it without Firebase. Follow [Firebase Authentication and Firestore](#firebase-authentication-and-firestore) to enable the dashboard. Projects require a verified GitHub inventory; an unavailable inventory shows an empty state instead of resurrecting old local cards. Saving other sections during an outage retains existing project display preferences.
 
 ## What you can manage
 
@@ -51,19 +49,48 @@ Your saved title, category, ordering, featured status, and hidden status survive
 
 Set a read-only `GITHUB_TOKEN` for reliable synchronization: language and tree discovery need extra API requests and can reach GitHub's anonymous rate limit. The token needs access to public repository metadata and contents. Successful per-repository metadata is cached for one day, with new pushes changing the cache key immediately. Partial metadata results are not cached for a day, and the dashboard reports incomplete details. The API token is sent only to `api.github.com`, never to README image hosts or the browser.
 
-## Firebase persistence
+## Firebase Authentication and Firestore
 
-The Admin SDK targets `ub-portfolio-next` by default. Enable Cloud Firestore in that project. The web app configuration provides the project ID, but the server needs credentials for the Admin SDK. Locally, set `GOOGLE_APPLICATION_CREDENTIALS` to the absolute path to your service account JSON outside the repository. Alternatively, supply the following server-only environment variables locally or on Vercel. The explicit service account email and private key take precedence over file credentials.
+Portfolio Studio has two sign-in options and no public registration. **Every enabled account in this Firebase project with valid email credentials or a verified email link can edit the site.** Keep this project dedicated to admins. Review existing accounts before enabling the dashboard.
+
+### 1. Configure ub-portfolio-next
+
+1. Open [Authentication](https://console.firebase.google.com/project/ub-portfolio-next/authentication/providers) and select **Get started** if prompted. Under **Sign-in method**, choose **Email/Password**, enable both **Email/Password** and **Email link (passwordless sign-in)** and save.
+2. Open [Authentication settings](https://console.firebase.google.com/project/ub-portfolio-next/authentication/settings). Under **User actions**, turn off **Enable create (sign-up)** and save. The server checks the Firebase project setting before accepting sign-in. Hiding a registration form alone leaves the Firebase signup API open.
+3. In the same settings, open **Authorized domains**. Add the production hostname without a scheme or path. For local testing, add `localhost` only while needed. Use the same hostname in the browser and in `APP_URL`.
+4. Open [Users](https://console.firebase.google.com/project/ub-portfolio-next/authentication/users). Review the list and remove access for anyone who should not edit the portfolio. Use **Add user** to register each admin with an email and a new, unique password. Use a mailbox you control for email links. This list is separate from Google Cloud project members.
+5. Open [Firestore Database](https://console.firebase.google.com/project/ub-portfolio-next/firestore). This project's Enterprise database has Firestore Native enabled and its ID is literally `default`. Use that ID without parentheses. For another project, copy the exact ID from its database details. The server uses `loginLimits` and `portfolio/content`. No manual collection creation is required. For a dedicated portfolio project, use the supplied `firestore.rules` to deny all direct client access. Review any existing rules before replacing them.
+
+### 2. Connect your local server
+
+1. In [Project settings > Service accounts](https://console.firebase.google.com/project/ub-portfolio-next/settings/serviceaccounts/adminsdk), choose **Firebase Admin SDK > Generate new private key > Generate key**. Prefer a private folder outside the repository. This local installation uses a Git-ignored, Vercel-excluded `.credentials/` folder. Exclude it and `.env.local` from any project archives. Never upload it to chat or commit it.
+2. Edit `.env.local` next to `package.json`. Keep any unrelated settings. Use the actual file path with forward slashes and the web app's `apiKey` from [Project settings > General](https://console.firebase.google.com/project/ub-portfolio-next/settings/general). The web key and private service account have different purposes.
 
 ```dotenv
+APP_URL=http://localhost:3000
 FIREBASE_PROJECT_ID=ub-portfolio-next
+FIRESTORE_DATABASE_ID=default
+FIREBASE_WEB_API_KEY=your-web-api-key
+GOOGLE_APPLICATION_CREDENTIALS=C:/Users/YOUR_NAME/.firebase/ub-portfolio-next.json
+```
+
+3. Run `npm run admin:setup` to check the local settings. This validates the key format offline. Run `npm run admin:check` for a read-only check of the Firebase registration policy, enabled accounts, and Firestore access. Neither command creates credentials or sends emails. Restart `npm run dev` and open [Portfolio Studio](http://localhost:3000/admin).
+4. Try **Password**, then log out and try **Email link**. After opening the link, enter the same address and choose **Confirm and sign in**. A link request alone never grants access. A generic request confirmation protects the user list. If the link expires or you reload the confirmation page, request another one.
+
+### 3. Configure Vercel
+
+In **Project > Settings > Environment Variables**, set the following values. Take `client_email` and `private_key` from the same JSON file. Preserve the complete key including its BEGIN and END lines. Actual newlines and escaped `\n` are both supported. Never prefix server credentials with `NEXT_PUBLIC_`.
+
+```dotenv
+APP_URL=https://your-portfolio-domain
+FIREBASE_PROJECT_ID=ub-portfolio-next
+FIRESTORE_DATABASE_ID=default
+FIREBASE_WEB_API_KEY=your-web-api-key
 FIREBASE_CLIENT_EMAIL=your-service-account-email
 FIREBASE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----\n"
 ```
 
-Use the actual service-account key; do not commit it. The app supports literal newlines or escaped `\n` in the private key. Deploy `firestore.rules` in Firebase; browser access is denied and all app reads and writes go through the server Admin SDK. Site content lives at `portfolio/content`. Login rate limits live in `loginLimits` and are shared across server instances.
-
-Production login and writes require Firebase. This prevents ephemeral serverless storage from being mistaken for permanent persistence. After connecting Firebase, reload the dashboard and save the initial content. Local development saves are not automatically uploaded into a new Firebase project.
+Redeploy after updating the variables. The server uses the email and private key pair in preference to a file path. The service account needs Firestore document access, Firebase Auth user reads, session cookie creation, and project config read access (`firebaseauth.configs.get`). If settings cannot be verified, check the project ID, service account permissions, database and public sign-up setting. Existing local content is not automatically migrated to Firestore.
 
 ## Cloudinary image uploads
 
@@ -92,15 +119,15 @@ Messages include name, reply address, and complete message. The API checks the o
 
 1. Put this root's Next.js files into the Git repository that Vercel builds. The preserved `ub-portfolio/.git` is the old nested checkout; the parent currently has no Git history. Do not commit a nested `.git` folder into a new repository.
 2. Use the **Next.js** preset, Node.js **24.x**, build command `npm run build`, and the root folder containing `package.json`.
-3. Run `npm run admin:setup` locally. Copy `ADMIN_USERNAME`, `ADMIN_PASSWORD_HASH`, and `SESSION_SECRET` from your private `.env.local` into Vercel's Environment Variables.
+3. Set the Firebase server variables described above in Vercel. Check that the production domain is authorized in Firebase Authentication.
 4. Set `APP_URL=https://your-portfolio-domain` to the exact public origin without a path. Use the same domain to sign in. Configure Firebase, Cloudinary and your chosen email provider as described above. For a separate preview domain, configure its own `APP_URL` and credentials in Vercel's Preview environment.
 5. Deploy. Open `/admin`, sign in, verify the connection statuses, and save your content.
 
-Session cookies are HttpOnly, SameSite Strict, and Secure in production. Sessions expire after eight hours. Mutations require a matching request origin and a verified admin session. Passwords are never sent to Firebase or Cloudinary. Login is limited to ten attempts per fifteen-minute window for the admin account. Rotating the password hash or session secret invalidates existing cookies. Keep `.env.local`, `.data`, and service-account keys outside Git.
+The server exchanges credentials with Firebase Authentication and verifies the returned identity against the existing account. Firebase session cookies are HttpOnly, SameSite Strict, Secure in production and valid for eight hours. Protected endpoints check revocation and account status. Mutations require a matching request origin. Each 15-minute window allows five email requests, ten password submissions and ten link confirmations across this site. The former local password and session settings are ignored.
 
 ## Checks
 
-Current verification includes unit tests for strict GitHub inventory membership, authoritative metadata, pagination, multi-language stacks, screenshot discovery, token handling, and display preferences. Full browser tests were previously blocked by this execution environment's local connection and browser IPC restrictions. Live GitHub profile inspection was also unavailable here, so repository discovery is verified against fixtures; test your account after deployment. Firebase writes, Cloudinary uploads, and Formspree delivery need your live service configuration to verify.
+Current verification includes tests for Firebase sign-in with mocked responses, account restrictions, strict GitHub inventory membership, authoritative metadata, pagination, multi-language stacks, screenshot discovery, token handling, and display preferences. Full browser tests were previously blocked by this execution environment's local connection and browser IPC restrictions. Live GitHub profile inspection was also unavailable here, so repository discovery is verified against fixtures; test your account after deployment. Firebase writes, Cloudinary uploads, and Formspree delivery need your live service configuration to verify.
 
 These commands do not send contact messages or modify cloud content:
 
@@ -151,7 +178,7 @@ An old automatically seeded skills list upgrades to this inventory while preserv
 | `src/data/`                           | Migrated default content, projects, and technologies            |
 | `src/lib/`                            | Validation, GitHub merge, storage, authentication, HTTP helpers |
 | `src/app/api/`                        | Protected admin endpoints, login/logout, and contact form       |
-| `scripts/setup-admin.mjs`             | Local credential generation                                     |
+| `scripts/setup-admin.mjs`             | Local Firebase configuration check                                     |
 | `.env.example`                        | Environment-variable template                                   |
 
 External APIs: [GitHub REST](https://docs.github.com/en/rest/repos/repos#list-repositories-for-a-user), [Firebase Admin](https://firebase.google.com/docs/admin/setup), [Cloudinary uploads](https://cloudinary.com/documentation/upload_images), [Next.js route handlers](https://nextjs.org/docs/app/getting-started/route-handlers).

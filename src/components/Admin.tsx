@@ -17,6 +17,8 @@ import {
   Eye,
   Github,
   ImagePlus,
+  KeyRound,
+  Mail,
   LayoutDashboard,
   LoaderCircle,
   LogOut,
@@ -790,22 +792,63 @@ export default function Admin({
   );
 }
 function Login({ configured, onLogin }: { configured: boolean; onLogin: () => void }) {
+  const [mode, setMode] = useState<"password" | "request-link" | "email-link">("password");
+  const [code, setCode] = useState("");
   const [busy, setBusy] = useState(false);
+  const [sent, setSent] = useState(false);
   const [error, setError] = useState("");
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("mode") !== "signIn") return;
+    const oobCode = params.get("oobCode");
+    window.history.replaceState(window.history.state, "", window.location.pathname);
+    // Always ask for the destination email. Never trust an email from the URL.
+    queueMicrotask(() => {
+      if (oobCode) {
+        setCode(oobCode);
+        setMode("email-link");
+      } else {
+        setMode("request-link");
+        setError("This link is incomplete. Request a new one.");
+      }
+    });
+  }, []);
+
+  function switchMode(next: "password" | "request-link") {
+    setCode("");
+    setError("");
+    setSent(false);
+    setMode(next);
+  }
+
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const data = Object.fromEntries(new FormData(event.currentTarget));
+    if (busy || !configured) return;
+    const data = new FormData(event.currentTarget);
+    const details =
+      mode === "password"
+        ? { password: data.get("password") }
+        : mode === "email-link"
+          ? { oobCode: code }
+          : {};
     setBusy(true);
+    setSent(false);
     setError("");
     try {
-      await api("/api/auth/login", { method: "POST", body: JSON.stringify(data) });
-      onLogin();
+      await api("/api/auth/login", {
+        method: "POST",
+        body: JSON.stringify({ method: mode, email: data.get("email"), ...details }),
+      });
+      if (mode === "request-link") setSent(true);
+      else onLogin();
     } catch (error) {
       setError((error as Error).message);
     } finally {
       setBusy(false);
     }
   }
+
   return (
     <main className="studio-login">
       <Link className="login-back" href="/">
@@ -816,39 +859,87 @@ function Login({ configured, onLogin }: { configured: boolean; onLogin: () => vo
         <span className="login-symbol">
           <ShieldCheck size={27} strokeWidth={1.4} />
         </span>
-        <p className="eyebrow">A space for your next idea</p>
+        <p className="eyebrow">UB / Admin access</p>
         <h1>
           Portfolio Studio<span>.</span>
         </h1>
-        <p>Sign in to make yourself at home.</p>
+        <p>
+          {mode === "email-link"
+            ? "Confirm the email address that received your sign-in link."
+            : mode === "request-link"
+              ? "Get a one-time sign-in link in your inbox."
+              : "Sign in with your Firebase account."}
+        </p>
         {!configured && (
           <div className="setup-note">
-            <strong>One-time setup</strong>
+            <strong>Firebase setup required</strong>
             <p>
-              Run <code>npm run admin:setup</code> in your project, save the generated password, and
-              restart the server. This creates your salted password hash and session secret.
+              Run <code>npm run admin:setup</code> in the project folder to check your server
+              settings. Restart the server after updating them.
             </p>
           </div>
         )}
-        <form onSubmit={submit}>
-          <Field
-            label="Username"
-            name="username"
-            autoComplete="username"
-            defaultValue="admin"
-            required
-          />
-          <Field
-            label="Password"
-            name="password"
-            type="password"
-            autoComplete="current-password"
-            required
-          />
+        <div className="login-methods" role="group" aria-label="Sign-in method">
+          <button
+            type="button"
+            disabled={busy}
+            aria-pressed={mode === "password"}
+            onClick={() => switchMode("password")}
+          >
+            <KeyRound size={15} />
+            Password
+          </button>
+          <button
+            type="button"
+            disabled={busy}
+            aria-pressed={mode !== "password"}
+            onClick={() => {
+              if (mode !== "email-link") switchMode("request-link");
+            }}
+          >
+            <Mail size={15} />
+            Email link
+          </button>
+        </div>
+        <form method="post" onSubmit={submit}>
+          <Field label="Email" name="email" type="email" autoComplete="username" required />
+          {mode === "password" && (
+            <Field
+              label="Password"
+              name="password"
+              type="password"
+              autoComplete="current-password"
+              required
+            />
+          )}
           <button className="button primary" disabled={busy || !configured}>
             {busy ? <LoaderCircle className="spin" size={16} /> : <ArrowUpRight size={17} />}
-            {busy ? "Signing in…" : "Enter your studio"}
+            {mode === "request-link"
+              ? busy
+                ? "Sending link..."
+                : "Send sign-in link"
+              : busy
+                ? "Signing in..."
+                : mode === "email-link"
+                  ? "Confirm and sign in"
+                  : "Sign in"}
           </button>
+          {mode === "email-link" && (
+            <button
+              className="login-retry"
+              type="button"
+              disabled={busy}
+              onClick={() => switchMode("request-link")}
+            >
+              Request a new link
+            </button>
+          )}
+          {sent && (
+            <p className="form-result success" role="status">
+              If your account is enabled, check your inbox. Open the link and enter the same email
+              address.
+            </p>
+          )}
           {error && (
             <p className="form-result error" role="alert">
               {error}
@@ -856,8 +947,8 @@ function Login({ configured, onLogin }: { configured: boolean; onLogin: () => vo
           )}
         </form>
         <div className="login-note">
-          <ShieldCheck size={13} />
-          Private access · Protected session
+          <ShieldCheck size={14} />
+          Existing admin accounts only
         </div>
       </div>
     </main>

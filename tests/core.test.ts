@@ -1,7 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { hashPassword, verifyPassword } from "../src/lib/password.ts";
 import { mergeProjects } from "../src/lib/project-merge.ts";
 import type { Project } from "../src/lib/schema.ts";
 
@@ -19,24 +18,6 @@ const project = (patch: Partial<Project> = {}): Project => ({
   hidden: false,
   order: 100,
   ...patch,
-});
-test("password hashes use a fresh salt and verify only the supplied password", async () => {
-  const password = "a-long-test-password-42";
-  const first = await hashPassword(password);
-  const second = await hashPassword(password);
-  assert.notEqual(first, second);
-  assert.equal(first.includes(password), false);
-  assert.equal(await verifyPassword(password, first), true);
-  assert.equal(await verifyPassword("wrong-password", first), false);
-});
-test("malformed password hashes fail closed", async () => {
-  for (const value of [
-    "",
-    "plain:password",
-    "scrypt:abc:def",
-    "scrypt:" + "a".repeat(64) + ":invalid",
-  ])
-    assert.equal(await verifyPassword("password", value), false);
 });
 test("GitHub controls content while preserving display preferences and hidden state", () => {
   const edited = project({

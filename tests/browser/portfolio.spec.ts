@@ -33,6 +33,11 @@ test("protected content cannot be accessed without an admin session", async ({
 });
 test("admin presents login and contact inputs validate before sending", async ({ page }) => {
   await page.goto("/admin");
+  await expect(page.getByLabel("Email", { exact: true })).toHaveAttribute("type", "email");
+  await page.getByRole("button", { name: "Email link" }).click();
+  await expect(page.getByRole("button", { name: "Send sign-in link" })).toBeVisible();
+  await expect(page.locator('input[type="password"]')).toHaveCount(0);
+  await page.getByRole("button", { name: "Password" }).click();
   await expect(page.getByLabel("Password", { exact: true })).toHaveAttribute("type", "password");
   await page.goto("/");
   await page.getByRole("button", { name: "Contact", exact: true }).click();
@@ -94,8 +99,9 @@ test("refresh after scrolling plays Krish, the black hole, and the reveal", asyn
   await page.keyboard.press("Shift");
   await page.mouse.wheel(0, 100);
   await expect(page.locator(".horizon")).toHaveCSS("opacity", "1", { timeout: 6000 });
-  expect(await page.locator(".horizon img").evaluate((img: HTMLImageElement) => img.naturalWidth))
-    .toBeGreaterThan(0);
+  expect(
+    await page.locator(".horizon img").evaluate((img: HTMLImageElement) => img.naturalWidth),
+  ).toBeGreaterThan(0);
   await expect(root).toHaveAttribute("data-intro", "done");
   await expect(page.locator(".portfolio-layout")).toHaveCSS("opacity", "1");
   expect(await page.evaluate(() => window.scrollY)).toBe(0);

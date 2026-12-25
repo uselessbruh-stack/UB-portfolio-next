@@ -1,40 +1,46 @@
-import { randomBytes, scryptSync } from "node:crypto";
-import { readFile, writeFile } from "node:fs/promises";
-import { createInterface } from "node:readline/promises";
-const file = new URL("../.env.local", import.meta.url);
-let existing = "";
-try {
-  existing = await readFile(file, "utf8");
-} catch (error) {
-  if (error.code !== "ENOENT") throw error;
-}
-if (/^ADMIN_PASSWORD_HASH=.+/m.test(existing)) {
-  if (!process.stdin.isTTY) {
-    console.error("Admin credentials already exist. Run this interactively to rotate them.");
-    process.exit(1);
+import { existsSync, readFileSync } from "node:fs";
+import { createPrivateKey } from "node:crypto";
+import { isAbsolute } from "node:path";
+
+if (existsSync(".env.local")) process.loadEnvFile(".env.local");
+const env = process.env;
+const issues = [];
+if (!env.FIREBASE_WEB_API_KEY?.trim()) issues.push("Set FIREBASE_WEB_API_KEY.");
+if (!env.FIREBASE_CLIENT_EMAIL || !env.FIREBASE_PRIVATE_KEY) {
+  const file = env.GOOGLE_APPLICATION_CREDENTIALS;
+  if (!file || !isAbsolute(file) || !existsSync(file)) {
+    issues.push(
+      "Set GOOGLE_APPLICATION_CREDENTIALS to your service account file outside this repo, or set FIREBASE_CLIENT_EMAIL and FIREBASE_PRIVATE_KEY.",
+    );
+  } else {
+    try {
+      const account = JSON.parse(readFileSync(file, "utf8"));
+      if (
+        account.type !== "service_account" ||
+        !account.client_email ||
+        account.project_id !== (env.FIREBASE_PROJECT_ID || "ub-portfolio-next")
+      )
+        issues.push("Use a Firebase service account belonging to the configured project.");
+      createPrivateKey(account.private_key);
+    } catch {
+      issues.push("The service account file or its private key could not be read.");
+    }
   }
-  const prompt = createInterface({ input: process.stdin, output: process.stdout });
-  const answer = await prompt.question(
-    "Replace existing admin credentials and invalidate current sessions? [y/N] ",
+} else {
+  try {
+    createPrivateKey(env.FIREBASE_PRIVATE_KEY.replace(/\\n/g, "\n"));
+  } catch {
+    issues.push("Check the format of FIREBASE_PRIVATE_KEY.");
+  }
+}
+const url = URL.parse(env.APP_URL || "");
+if (!url || !["https:", "http:"].includes(url.protocol) || url.origin !== env.APP_URL)
+  issues.push("Set APP_URL to the exact site origin without a trailing slash.");
+if (issues.length) {
+  console.error(issues.join("\n"));
+  process.exitCode = 1;
+} else {
+  console.log(
+    "Local Firebase settings and key format passed. Run npm run admin:check for live checks.",
   );
-  prompt.close();
-  if (answer.toLowerCase() !== "y") process.exit(0);
 }
-const password = randomBytes(20).toString("base64url");
-const salt = randomBytes(32).toString("hex");
-const values = {
-  ADMIN_USERNAME: "admin",
-  ADMIN_PASSWORD_HASH: `scrypt:${salt}:${scryptSync(password, salt, 64).toString("hex")}`,
-  SESSION_SECRET: randomBytes(48).toString("hex"),
-};
-for (const [key, value] of Object.entries(values)) {
-  const pattern = new RegExp(`^${key}=.*$`, "m");
-  existing = pattern.test(existing)
-    ? existing.replace(pattern, () => `${key}=${value}`)
-    : `${existing.trimEnd()}\n${key}=${value}\n`;
-}
-if (!/^APP_URL=/m.test(existing)) existing += "APP_URL=http://localhost:3000\n";
-await writeFile(file, existing.trimStart(), { mode: 0o600 });
-console.log(
-  `\nAdmin configured. Username: admin\nOne-time password: ${password}\n\nStore this password in your password manager. Restart the dev server, then open /admin.\nOnly the salted hash is saved in .env.local. Never commit that file.\nFor Vercel, copy the environment values into your project's Environment Variables and set APP_URL to your HTTPS domain.`,
-);
